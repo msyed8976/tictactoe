@@ -29,7 +29,7 @@ class board:
                 print("\n")
         #print(self.squares)
 
-    def column_check(self):
+    def check(self):
         horizontal_step = 1
         symbols_in_row = []
         symbols_in_col = {}
@@ -76,47 +76,6 @@ class board:
                     loop_counter += 1
                     squares_counted = 0
 
-    def get_state(self):
-        horizontal_step = 1
-        symbols_in_row = []
-        vertical_step = 1
-        symbols_in_col = []
-        row_counted = 0
-        col_counted = 0
-        for square in self.squares:
-            while self.squares[square][0] == horizontal_step and row_counted <= self.width:
-                if self.squares[square][2] not in symbols_in_row:
-                    symbols_in_row.append(self.squares[square][2])
-                row_counted += 1
-                print(f"key: {square} -- value: {self.squares[square][2]} -- width: {self.width} -- counted: {row_counted} -- row: {symbols_in_row} -- hstep: {horizontal_step}")
-                if row_counted == self.width:
-                    while row_counted == self.width:
-                        if len(symbols_in_row) == 1 and "!!" not in symbols_in_row:
-                            print(f"!!!!! :: WIN? :: {symbols_in_row}")
-                            sys.exit(0)
-                        else:
-                            row_counted = 0
-                            horizontal_step = 0
-                            symbols_in_row = []
-                horizontal_step += 1
-        for square in self.squares:
-            while self.squares[square][1] == vertical_step and col_counted <= self.height:
-                if self.squares[square][2] not in symbols_in_col:
-                    symbols_in_col.append(self.squares[square][2])
-                col_counted += 1
-                print(f"key: {square} -- value: {self.squares[square][2]} -- height: {self.height} -- counted: {col_counted} -- row: {symbols_in_col} -- vstep: {vertical_step}")
-                if col_counted == self.height:
-                    while col_counted == self.height:
-                        if len(symbols_in_col) == 1 and "!!" not in symbols_in_col:
-                            print(f"!!!!! :: WIN? :: {symbols_in_col}")
-                            sys.exit(0)
-                        else:
-                            col_counted = 0
-                            vertical_step = 0
-                            symbols_in_col = []
-                vertical_step += 1
-        return
-
 class piece:
     def __init__(self, symbol, user):
         self.symbol = symbol
@@ -134,7 +93,7 @@ class piece:
                 board.squares[f"({x}, {y})"][2] = self.symbol
                 board.occupied.append(f"({x}, {y})")
                 board.draw()
-                board.column_check()
+                board.check()
                 last_move = f"({x}, {y})"
         if self.user == False:
             y = random.randrange(1, board.height + 1)
@@ -147,7 +106,7 @@ class piece:
                 board.squares[f"({x}, {y})"][2] = self.symbol
                 board.occupied.append(f"({x}, {y})")
                 board.draw()
-                board.column_check()
+                board.check()
                 last_move = f"({x}, {y})"
 
 def main():
