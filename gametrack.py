@@ -1,0 +1,2 @@
+TURN_COUNT = 1
+LAST_MOVE = None
