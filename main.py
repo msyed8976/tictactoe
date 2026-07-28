@@ -6,9 +6,22 @@ from piece import *
 def main():
     global TURN_COUNT
 
-    tictactoe = board(3, 3)
+    print("=======================\nWelcome to tic-tac-toe!\n=======================")
 
-    mode = input("=============\nWelcome to tic-tac-toe!\n=============\nWould you like to play with [1] or [2] player(s)?\n")
+    grid = None
+
+    while grid == None:
+        try:
+            grid = int(input("Please specify [an odd number] for your grid size:\n"))
+        except ValueError:
+            print("Inavlid input. Enter an integer!")
+
+    while grid % 2 == 0:
+        grid = int(input("Please specify [an ODD number]:\n"))
+
+    tictactoe = board(grid, grid)
+
+    mode = input("Would you like to play with [1] or [2] player(s)?\n")
     while mode != "1" and mode != "2":
         mode = input("Please specify either [1] or [2]:\n")
 

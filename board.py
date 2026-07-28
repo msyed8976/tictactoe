@@ -23,7 +23,7 @@ class board:
         current_count = 1
 
         for square in range(0, self.square_total):
-            self.squares[f"({current_x}, {current_y})"] = [current_x, current_y, "!!", current_count]
+            self.squares[f"({current_x}, {current_y})"] = [current_x, current_y, "—", current_count]
             current_x += 1
             current_count += 1
             if current_x == (self.width + 1):
@@ -39,6 +39,10 @@ class board:
                 print("\n")
 
         print("=============")
+
+    def win(self, side):
+        print(f">>> GAME WON! Congratulations to {side}! <<<")
+        sys.exit(0)
 
     def check(self, index):
         self.rev_squares = dict(reversed(list(self.squares.items())))
@@ -108,29 +112,23 @@ class board:
 
                 if squares_counted == self.square_total:
                     if "X" in symbols_in_line:
-                        if "O" not in symbols_in_line and "!!" not in symbols_in_line:
-                            print(f">>> GAME WON! Congratulations to X! <<<")
-                            sys.exit(0)
+                        if "O" not in symbols_in_line and "—" not in symbols_in_line:
+                            self.win("X")
                     if "X" in symbols_in_diagonal:
-                        if "O" not in symbols_in_diagonal and "!!" not in symbols_in_diagonal:
-                            print(f">>> GAME WON! Congratulations to X! <<<")
-                            sys.exit(0)
+                        if "O" not in symbols_in_diagonal and "—" not in symbols_in_diagonal:
+                            self.win("X")
                     if "X" in symbols_in_diagonal_2:
-                        if "O" not in symbols_in_diagonal_2 and "!!" not in symbols_in_diagonal_2:
-                            print(f">>> GAME WON! Congratulations to X! <<<")
-                            sys.exit(0)
+                        if "O" not in symbols_in_diagonal_2 and "—" not in symbols_in_diagonal_2:
+                            self.win("X")
                     if "O" in symbols_in_line:
-                        if "X" not in symbols_in_line and "!!" not in symbols_in_line:
-                            print(f">>> GAME WON! Congratulations to O! <<<")
-                            sys.exit(0)
+                        if "X" not in symbols_in_line and "—" not in symbols_in_line:
+                            self.win("O")
                     if "O" in symbols_in_diagonal:
-                        if "X" not in symbols_in_diagonal and "!!" not in symbols_in_diagonal:
-                            print(f">>> GAME WON! Congratulations to O! <<<")
-                            sys.exit(0)
+                        if "X" not in symbols_in_diagonal and "—" not in symbols_in_diagonal:
+                            self.win("O")
                     if "O" in symbols_in_diagonal_2:
-                        if "X" not in symbols_in_diagonal_2 and "!!" not in symbols_in_diagonal_2:
-                            print(f">>> GAME WON! Congratulations to O! <<<")
-                            sys.exit(0)
+                        if "X" not in symbols_in_diagonal_2 and "—" not in symbols_in_diagonal_2:
+                            self.win("O")
 
                     symbols_in_line.clear()
                     symbols_in_diagonal.clear()
