@@ -27,7 +27,8 @@ class piece:
                 board.squares[f"({x}, {y})"][2] = self.symbol
                 board.occupied.append(f"({x}, {y})")
                 board.draw()
-                board.check()
+                board.check(0)
+                board.check(1)
                 LAST_MOVE = f"({x}, {y})"
 
         if self.user == False:
@@ -43,5 +44,6 @@ class piece:
                 board.squares[f"({x}, {y})"][2] = self.symbol
                 board.occupied.append(f"({x}, {y})")
                 board.draw()
-                board.check()
+                board.check(0)
+                board.check(1)
                 LAST_MOVE = f"({x}, {y})"
