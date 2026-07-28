@@ -20,10 +20,12 @@ class board:
     def get_squares(self):
         current_x = 1
         current_y = 1
+        current_count = 1
 
         for square in range(0, self.square_total):
-            self.squares[f"({current_x}, {current_y})"] = [current_x, current_y, "!!"]
+            self.squares[f"({current_x}, {current_y})"] = [current_x, current_y, "!!", current_count]
             current_x += 1
+            current_count += 1
             if current_x == (self.width + 1):
                 current_x = 1
                 current_y += 1
@@ -44,7 +46,7 @@ class board:
         current_line = 1
         squares_counted = 0
         diagonal_squares_counted = 0
-        diagonal_skips = 0
+        next_count = None
         loop_counter = 1
         #row index = y index = 1
 
@@ -65,20 +67,22 @@ class board:
 
                 while diagonal_squares_counted <= self.square_total:
                     for square in self.squares:
-                        if diagonal_skips == 0:
+                        if self.squares[square][3] == 1:
                                 if self.squares[square][2] in symbols_in_diagonal:
                                     symbols_in_diagonal[f"{self.squares[square][2]}"] += 1
                                 if self.squares[square][2] not in symbols_in_diagonal:
                                     symbols_in_diagonal[f"{self.squares[square][2]}"] = 1
                                 diagonal_squares_counted += 1
-                                diagonal_skips += 1
-                        if 1 <= diagonal_skips <= self.width:
-                            if diagonal_skips == self.width:
-                                diagonal_squares_counted += 1
-                                diagonal_skips = 0
-                            else:
-                                diagonal_squares_counted += 1
-                                diagonal_skips += 1
+                                next_count = self.squares[square][3] + (self.width + 1)
+                        if self.squares[square][3] == next_count:
+                            if self.squares[square][2] in symbols_in_diagonal:
+                                symbols_in_diagonal[f"{self.squares[square][2]}"] += 1
+                            if self.squares[square][2] not in symbols_in_diagonal:
+                                symbols_in_diagonal[f"{self.squares[square][2]}"] = 1
+                            diagonal_squares_counted += 1
+                            next_count = self.squares[square][3] + (self.width + 1)
+                        else:
+                            diagonal_squares_counted += 1
 
                 if squares_counted == self.square_total:
                     if "X" in symbols_in_line:
