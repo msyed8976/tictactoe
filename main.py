@@ -10,18 +10,28 @@ def main():
 
     grid = None
 
-    while grid == None:
-        try:
-            grid = int(input("Please specify [an odd number] for your grid size:\n"))
-        except ValueError:
-            print("Inavlid input. Enter an integer!")
+    custom_grid = input("Would you like to play with a custom grid size? Please specify [y] or [n]:\n")
 
-    while grid % 2 == 0:
-        grid = int(input("Please specify [an ODD number]:\n"))
+    while custom_grid != "y" and custom_grid != "n":
+        custom_grid = input("Invalid input! Please specify [y] or [n]:\n")
+
+    if custom_grid == "y":
+        while grid == None:
+            try:
+                grid = int(input("Please specify an [odd number]:\n"))
+            except ValueError:
+                print("Inavlid input. Enter an integer!")
+
+        while grid % 2 == 0:
+            grid = int(input("Please specify an [ODD number]:\n"))
+
+    if custom_grid == "n":
+        grid = 3
 
     tictactoe = board(grid, grid)
 
     mode = input("Would you like to play with [1] or [2] player(s)?\n")
+
     while mode != "1" and mode != "2":
         mode = input("Please specify either [1] or [2]:\n")
 
