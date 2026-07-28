@@ -41,14 +41,17 @@ class board:
         print("=============")
 
     def check(self, index):
+        self.rev_squares = dict(reversed(list(self.squares.items())))
         symbols_in_line = {}
         symbols_in_diagonal = {}
+        symbols_in_diagonal_2 = {}
         current_line = 1
         squares_counted = 0
         diagonal_squares_counted = 0
         next_count = None
+        diagonal_squares_counted_2 = 0
+        next_count_2 = None
         loop_counter = 1
-        #row index = y index = 1
 
         if self.width > self.height:
             dimension = self.width
@@ -84,6 +87,25 @@ class board:
                         else:
                             diagonal_squares_counted += 1
 
+                while diagonal_squares_counted_2 <= self.square_total:
+                    for rev_square in self.rev_squares:
+                            if self.rev_squares[rev_square][3] == self.square_total - (self.width - 1):
+                                    if self.rev_squares[rev_square][2] in symbols_in_diagonal_2:
+                                        symbols_in_diagonal_2[f"{self.rev_squares[rev_square][2]}"] += 1
+                                    if self.rev_squares[rev_square][2] not in symbols_in_diagonal_2:
+                                        symbols_in_diagonal_2[f"{self.rev_squares[rev_square][2]}"] = 1
+                                    diagonal_squares_counted_2 += 1
+                                    next_count_2 = self.rev_squares[rev_square][3] - (self.width - 1)
+                            if self.rev_squares[rev_square][3] == next_count_2 and self.rev_squares[rev_square][3] != 1:
+                                if self.rev_squares[rev_square][2] in symbols_in_diagonal_2:
+                                    symbols_in_diagonal_2[f"{self.rev_squares[rev_square][2]}"] += 1
+                                if self.rev_squares[rev_square][2] not in symbols_in_diagonal_2:
+                                    symbols_in_diagonal_2[f"{self.rev_squares[rev_square][2]}"] = 1
+                                diagonal_squares_counted_2 += 1
+                                next_count_2 = self.rev_squares[rev_square][3] - (self.width - 1)
+                            else:
+                                diagonal_squares_counted_2 += 1
+
                 if squares_counted == self.square_total:
                     if "X" in symbols_in_line:
                         if "O" not in symbols_in_line and "!!" not in symbols_in_line:
@@ -91,6 +113,10 @@ class board:
                             sys.exit(0)
                     if "X" in symbols_in_diagonal:
                         if "O" not in symbols_in_diagonal and "!!" not in symbols_in_diagonal:
+                            print(f">>> GAME WON! Congratulations to X! <<<")
+                            sys.exit(0)
+                    if "X" in symbols_in_diagonal_2:
+                        if "O" not in symbols_in_diagonal_2 and "!!" not in symbols_in_diagonal_2:
                             print(f">>> GAME WON! Congratulations to X! <<<")
                             sys.exit(0)
                     if "O" in symbols_in_line:
@@ -101,9 +127,14 @@ class board:
                         if "X" not in symbols_in_diagonal and "!!" not in symbols_in_diagonal:
                             print(f">>> GAME WON! Congratulations to O! <<<")
                             sys.exit(0)
+                    if "O" in symbols_in_diagonal_2:
+                        if "X" not in symbols_in_diagonal_2 and "!!" not in symbols_in_diagonal_2:
+                            print(f">>> GAME WON! Congratulations to O! <<<")
+                            sys.exit(0)
 
                     symbols_in_line.clear()
                     symbols_in_diagonal.clear()
+                    symbols_in_diagonal_2.clear()
 
                     current_line += 1
                     loop_counter += 1
