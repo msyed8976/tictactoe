@@ -12,7 +12,7 @@ Welcome to my first unguided python project. I've attempted to make a game of ti
 
 Clone this repository with:   
 ```bash   
-git clone github.com/msyed8976/tictactoe.git   
+git clone https://github.com/msyed8976/tictactoe.git   
 ```
 
 And run from the cloned directory with:   
