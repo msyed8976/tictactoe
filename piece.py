@@ -32,18 +32,21 @@ class piece:
                 LAST_MOVE = f"({x}, {y})"
 
         if self.user == False:
-            y = random.randrange(1, board.height + 1)
-            x = random.randrange(1, board.width + 1)
+            cpu_move = self.cpu(board)
 
-            if f"({x}, {y})" in board.occupied:
-                while f"({x}, {y})" in board.occupied:
-                    y = random.randrange(1, board.height)
-                    x = random.randrange(1, board.width)
+            if cpu_move in board.occupied:
+                while cpu_move in board.occupied:
+                    cpu_move = self.cpu(board)
 
-            if f"({x}, {y})" not in board.occupied:
-                board.squares[f"({x}, {y})"][2] = self.symbol
-                board.occupied.append(f"({x}, {y})")
+            if cpu_move not in board.occupied:
+                board.squares[cpu_move][2] = self.symbol
+                board.occupied.append(cpu_move)
                 board.draw()
                 board.check(0)
                 board.check(1)
-                LAST_MOVE = f"({x}, {y})"
+                LAST_MOVE = cpu_move
+
+    def cpu(self, board):
+        y = random.randrange(1, board.height + 1)
+        x = random.randrange(1, board.width + 1)
+        return f"({x}, {y})"

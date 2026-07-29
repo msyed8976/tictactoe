@@ -59,6 +59,8 @@ def main():
             o.play(tictactoe)
             TURN_COUNT += 1
 
+    print(f">>> GAME DRAW! Bummer! <<<")
+
     sys.exit(0)
 
 main()
